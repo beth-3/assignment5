@@ -108,7 +108,7 @@ function(input, output, session){
         )}
       else {
         data_dig_clean %>%
-          drop_na(Treatment, .data[[input$selected_variale]]) %>%
+          filter(!is.na(Treatment), !is.na(selectedcol)) %>%
           count(Treatment, Level = .data[[input$selected_variale]], name = "N") %>%
           group_by(Treatment) %>%
           mutate(Percent = round(N / sum(N) * 100, 1)) %>%
@@ -140,5 +140,22 @@ function(input, output, session){
          
      
   })
+output$uni_table = DT::renderDataTable({
+  req(input$select_input)
+  svariable <- data_dig_clean[[input$select_input]]
+  if(is.numeric(svariable)){
+    data_dig_clean %>% 
+      filter(!is.na(svariable)) %>%
+      group_by(Treatment) %>% 
+      summarise(Mean = mean(svariable, na.rm = T), Min = min(svariable, na.rm = T), Max = max(svariable, na.rm = T), SD = sd(svariable, na.rm = T), IQR = IQR(svariable, na.rm = T), Median = median(svariable, na.rm = T))
+  }else{
+  data_dig_clean %>% 
+    filter(!is.na(svariable)) %>% 
+    group_by(Treatment) %>% 
+    count(Treatment, level = svariable, name = "C") %>% 
+    mutate(Percent = round(C / sum(C) * 100, 1), Total = C)}
+    
+}, options = list(searching = F, paging = F))
 
-}
+   
+  }
