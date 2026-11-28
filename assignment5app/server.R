@@ -184,4 +184,18 @@ function(input, output, session){
       geom_point(alpha = 0.8, size = 1) +
       facet_wrap(~Treatment)
     ggplotly(t)
-  }) }
+  }) 
+  data_dig_clean2 <- reactive({data_dig_clean %>% 
+      filter(Body_Mass_Index >= input$bmi[1] & Body_Mass_Index <= input$bmi[2]) %>% 
+      filter(Age >= input$age[1] & Age <= input$age[2])
+  })
+  output$bi_plot = renderPlotly({
+    y <- ggplot(data_dig_clean2(), aes(
+      x = .data[[input$select_bi[1]]], y = .data[[input$select_bi[2]]])) +
+      theme_gray() +
+      geom_point(alpha = 0.6, size = 1) +
+      theme_grey()
+    ggplotly(y)
+    
+  })
+}
