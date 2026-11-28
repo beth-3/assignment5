@@ -68,8 +68,7 @@ dft <- as.data.frame(table_pro)
 base_df <- as.data.frame(table_base)
 
 sidebar <- dashboardSidebar(
-  width = 300, collapsible = T,
-  sidebarSearchForm(textId = "searchText", buttonId = "searchButton", label = "Search..."),
+  width = 300,
   sidebarMenu(
     menuItem("Dashboard", tabName = "dashboard", icon = icon("dashboard")),
     menuItem("Univariate Analysis", tabName = "univariate_analysis", icon = icon("chart-line")),
