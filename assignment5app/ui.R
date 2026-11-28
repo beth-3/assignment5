@@ -71,8 +71,8 @@ sidebar <- dashboardSidebar(
   width = 300,
   sidebarMenu(
     menuItem("Dashboard", tabName = "dashboard", icon = icon("dashboard")),
-    menuItem("Univariate Analysis", tabName = "univariate_analysis", icon = icon("chart-line")),
-    menuItem("Bivariate Analysis", tabName = "bivariate_analysis", icon = icon("chart")),
+    menuItem("Univariate Analysis", tabName = "univariate_analysis", icon = icon("chart-simple")),
+    menuItem("Bivariate Analysis", tabName = "bivariate_analysis", icon = icon("chart-line")),
     menuItem("Multivariate Analysis", tabName = "multivariate_analysis", icon = icon("chart-bar")), 
     menuItem("Baseline characteristics comparison", tabName = "treatment_groups", icon = icon("table-columns")),
     menuItem("Raw data", tabName = "raw_data", icon = icon("table"))
@@ -114,7 +114,7 @@ body <- dashboardBody( tags$head(tags$style(HTML('
     tabItem(tabName = "bivariate_analysis",
             h2("Bivariate analysis"),
             fluidRow(
-              box(title= "", status = "warning",width = 12, solidHeader = T, selectizeInput(inputId = "select", label = "Select variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Number_of_Hospitalizations', 'Death_Status', "Days_Till_Last_Followup_or_Death", "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death","Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 2))),
+              box(title= "", status = "warning",width = 12, solidHeader = T, selectizeInput(inputId = "select_bi", label = "Select variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Death_Status', "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death", "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes',  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 2)), sliderInput(inputId= "bmi", label = "BMI", min = 18.29, max= 42.913, value = 22), sliderInput(inputId = "age", label= "Age", min = 33, max =83, value = 50)),
               box(title = "", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("bi_table")),
               box(title = "", background = "maroon", width = 12, solidHeader = T,plotlyOutput("bi_plot"))
             )
