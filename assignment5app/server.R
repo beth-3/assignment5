@@ -191,10 +191,11 @@ function(input, output, session){
   })
   output$bi_plot = renderPlotly({
     y <- ggplot(data_dig_clean2(), aes(
-      x = .data[[input$select_bi[1]]], y = .data[[input$select_bi[2]]])) +
+      x = .data[[input$select_bi[1]]], fill = .data[[input$select_bi[2]]])) +
       theme_gray() +
-      geom_point(alpha = 0.6, size = 1) +
-      theme_grey()
+      geom_bar(alpha = 0.6, size = 1, position = "dodge") +
+      theme_grey() +
+      scale_fill_manual(values = c("peachpuff", "seagreen", "royalblue", "gold", "hotpink2"))
     ggplotly(y)
     
   })
