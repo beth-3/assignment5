@@ -84,7 +84,7 @@ function(input, output, session){
   output$test = renderPlotly({
     p <- ggplot(data_digTRTMT, aes(x = Treatment, y = Proportion_Patients, fill = Treatment)) +
       geom_col() +
-      labs(title = "No of patients in each treatment group", y = "No. of patients") +
+      labs(title = "No. of patients in each treatment group", y = "No. of patients") +
       scale_fill_manual(values = c("royalblue2", "plum3")) +
       theme_grey()
     
@@ -157,5 +157,22 @@ output$uni_table = DT::renderDataTable({
     
 }, options = list(searching = F, paging = F))
 
-   
+   output$unianalysis_plot = renderPlotly({
+     req(input$select_input)
+     if(is.numeric(input$select_input)){
+       w <- ggplot(data_dig_clean, aes(
+         x = Treatment, y = .data[[input$select_input]], fill = Treatment)) +
+         geom_boxplot(alpha = 0.8, na.rm = T) +
+         theme_grey() + 
+         scale_fill_gradient()
+       
+     }else{
+       w <- ggplot(data_dig_clean, aes(
+         x = Treatment, fill = .data[[input$select_input]])) +
+         geom_bar(position = "dodge", na.rm = T) +
+         theme_grey() +
+         scale_colour_brewer()
+     }
+   })
+     
   }
