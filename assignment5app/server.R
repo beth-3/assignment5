@@ -73,13 +73,13 @@ function(input, output, session){
   output$rawtable = DT::renderDataTable(data_dig, server = F, selection = 'single', options = list(scrollX = T))
   output$genderplot = renderPlotly({
     a <- ggplot(data_dig_clean, aes(x = Treatment,  fill = Treatment)) + 
-    labs(title = "Gender split by treatment group", x = "Treatment", y = "Count") + 
+      labs(title = "Gender split by treatment group", x = "Treatment", y = "Count") + 
       facet_wrap(~Sex) +
       geom_bar(position = "dodge", na.rm = T) +
       scale_fill_manual(values = c("pink", "paleturquoise3")) +
       theme_grey()
     ggplotly(a)
-  
+    
   })
   output$test = renderPlotly({
     p <- ggplot(data_digTRTMT, aes(x = Treatment, y = Proportion_Patients, fill = Treatment)) +
@@ -91,7 +91,7 @@ function(input, output, session){
         plot.title = element_text(size  = 11))
     
     
-  ggplotly(p)
+    ggplotly(p)
   }  )
   output$baseline = DT::renderDataTable({ 
     req(input$selected_variale)
@@ -108,92 +108,80 @@ function(input, output, session){
           IQR = round(IQR(.data[[input$selected_variale]], na.rm = TRUE), 2),
           .groups = "drop"
         )}
-      else {
-        data_dig_clean %>%
-          filter(!is.na(Treatment), !is.na(selectedcol)) %>%
-          count(Treatment, Level = .data[[input$selected_variale]], name = "N") %>%
-          group_by(Treatment) %>%
-          mutate(Percent = round(N / sum(N) * 100, 1)) %>%
-          ungroup()
-      }
+    else {
+      data_dig_clean %>%
+        filter(!is.na(Treatment), !is.na(selectedcol)) %>%
+        count(Treatment, Level = .data[[input$selected_variale]], name = "N") %>%
+        group_by(Treatment) %>%
+        mutate(Percent = round(N / sum(N) * 100, 1)) %>%
+        ungroup()
+    }
     
   }, options = list(searching = F, paging = F))
-   output$treatment_plot = renderPlotly({
-     req(input$selected_variale)
-     selected_v <- data_dig_clean[[input$selected_variale]]
-     if (is.numeric(selected_v)) {
-       l <- ggplot(data_dig_clean, aes(x = Treatment, y = .data[[input$selected_variale]], 
-                       fill = Treatment)) +
-                     geom_boxplot(alpha = 0.8, na.rm = T) +
-                     theme_grey() +
-                     scale_fill_manual(values = c("green", "pink")) +
-                       labs(title = "Variable vs Treatment", x = "Treatment Type", y = input$selected_variale)
-       ggplotly(l)
-     }
-     else{
-       l <- ggplot(data_dig_clean, aes(x = Treatment, fill = .data[[input$selected_variale]])) +
-                     geom_bar(position = "dodge", na.rm = T) +
-                     theme_grey() +
-                     scale_fill_viridis_d(option = "magma") +
-                        labs(title = "Variable vs Treatment", x = "Treatment Type", y = input$selected_variale)
-                   
-       
-       ggplotly(l) }
-         
-     
-  })
-output$uni_table = DT::renderDataTable({
-  req(input$select_input)
-  svariable <- data_dig_clean[[input$select_input]]
-  if(is.numeric(svariable)){
-    data_dig_clean %>% 
-      filter(!is.na(svariable)) %>%
-      group_by(Treatment) %>% 
-      summarise(Mean = mean(svariable, na.rm = T), Min = min(svariable, na.rm = T), Max = max(svariable, na.rm = T), SD = sd(svariable, na.rm = T), IQR = IQR(svariable, na.rm = T), Median = median(svariable, na.rm = T))
-  }else{
-  data_dig_clean %>% 
-    filter(!is.na(.data[[input$select_input]])) %>% 
-    group_by(Treatment) %>% 
-    count(Treatment, level = .data[[input$select_input]], name = "Count") %>% 
-    mutate(Percent = round(Count / sum(Count) * 100, 1))}
+  output$treatment_plot = renderPlotly({
+    req(input$selected_variale)
+    selected_v <- data_dig_clean[[input$selected_variale]]
+    if (is.numeric(selected_v)) {
+      l <- ggplot(data_dig_clean, aes(x = Treatment, y = .data[[input$selected_variale]], 
+                                      fill = Treatment)) +
+        geom_boxplot(alpha = 0.8, na.rm = T) +
+        theme_grey() +
+        scale_fill_manual(values = c("green", "pink")) +
+        labs(title = "Variable vs Treatment", x = "Treatment Type", y = input$selected_variale)
+      ggplotly(l)
+    }
+    else{
+      l <- ggplot(data_dig_clean, aes(x = Treatment, fill = .data[[input$selected_variale]])) +
+        geom_bar(position = "dodge", na.rm = T) +
+        theme_grey() +
+        scale_fill_viridis_d(option = "magma") +
+        labs(title = "Variable vs Treatment", x = "Treatment Type", y = input$selected_variale)
+      
+      
+      ggplotly(l) }
     
-}, options = list(searching = F, paging = F))
-
-   output$unianalysis_plot = renderPlotly({
-     req(input$select_input)
-     if(is.numeric(input$select_input)){
-       w <- ggplot(data_dig_clean, aes(
-         x = Treatment, y = .data[[input$select_input]], fill = Treatment)) +
-         geom_boxplot(alpha = 0.8, na.rm = T) +
-         theme_grey() + 
-         scale_fill_gradient()
-       
-     }else{
-       w <- ggplot(data_dig_clean, aes(
-         x = Treatment, fill = .data[[input$select_input]])) +
-         geom_bar(position = "dodge", na.rm = T) +
-         theme_grey() +
-         scale_colour_brewer()
-     }
-   })
-    output$comparison_plot = renderPlotly({
-      req(input$select) 
+    
+  })
+  output$uni_table = DT::renderDataTable({
+    req(input$select_input)
+    svariable <- data_dig_clean[[input$select_input]]
+    if(is.numeric(svariable)){
+      data_dig_clean %>% 
+        filter(!is.na(svariable)) %>%
+        group_by(Treatment) %>% 
+        summarise(Mean = mean(svariable, na.rm = T), Min = min(svariable, na.rm = T), Max = max(svariable, na.rm = T), SD = sd(svariable, na.rm = T), IQR = IQR(svariable, na.rm = T), Median = median(svariable, na.rm = T))
+    }else{
+      data_dig_clean %>% 
+        filter(!is.na(.data[[input$select_input]])) %>% 
+        group_by(Treatment) %>% 
+        count(Treatment, level = .data[[input$select_input]], name = "Count") %>% 
+        mutate(Percent = round(Count / sum(Count) * 100, 1))}
+    
+  }, options = list(searching = F, paging = F))
+  
+  output$unianalysis_plot = renderPlotly({
+    req(input$select_input)
+    if(is.numeric(input$select_input)){
+      w <- ggplot(data_dig_clean, aes(
+        x = Treatment, y = .data[[input$select_input]], fill = Treatment)) +
+        geom_boxplot(alpha = 0.8, na.rm = T) +
+        theme_grey() + 
+        scale_fill_gradient()
+      
+    }else{
+      w <- ggplot(data_dig_clean, aes(
+        x = Treatment, fill = .data[[input$select_input]])) +
+        geom_bar(position = "dodge", na.rm = T) +
+        theme_grey() +
+        scale_colour_brewer()
+    }
+  })
+  output$comparison_plot = renderPlotly({
+    req(input$select) 
     t <- ggplot(data_dig_clean, aes(
       x = .data[[input$select[1]]], y = .data[[input$select[2]]], shape = .data[[input$select[3]]])) +
       theme_grey() +
       geom_point(alpha = 0.8, size = 1) +
       facet_wrap(~Treatment)
     ggplotly(t)
-    }) data_dig_clean2 <- reactive({data_dig_clean %>% 
-        filter(Body_Mass_Index >= input$bmi[1] & Body_Mass_Index <= input$bmi[2]) %>% 
-        filter(Age >= input$age[1] & Age <= input$age[2])
-      })
-    output$bi_plot = renderPlotly({
-      y <- ggplot(data_dig_clean2(), aes(
-        x = .data[[input$select_bi[1]]], y = .data[[input$select_bi[2]]], fill = .data[[input$select_bi[1]]])) +
-        theme_gray() +
-        geom_boxplot(alpha = 0.6)
-      ggplotly(y)
-      
-    })
-    }
+  }) }

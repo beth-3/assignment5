@@ -71,8 +71,8 @@ sidebar <- dashboardSidebar(
   width = 300,
   sidebarMenu(
     menuItem("Dashboard", tabName = "dashboard", icon = icon("dashboard")),
-    menuItem("Univariate Analysis", tabName = "univariate_analysis", icon = icon("chart-line")),
-    menuItem("Bivariate Analysis", tabName = "bivariate_analysis", icon = icon("chart")),
+    menuItem("Univariate Analysis", tabName = "univariate_analysis", icon = icon("chart-simple")),
+    menuItem("Bivariate Analysis", tabName = "bivariate_analysis", icon = icon("chart-line")),
     menuItem("Multivariate Analysis", tabName = "multivariate_analysis", icon = icon("chart-bar")), 
     menuItem("Baseline characteristics comparison", tabName = "treatment_groups", icon = icon("table-columns")),
     menuItem("Raw data", tabName = "raw_data", icon = icon("table"))
@@ -88,62 +88,62 @@ body <- dashboardBody( tags$head(tags$style(HTML('
      }                                          
   
 '))
-  
+                                 
 ),
-  tabItems(
-    tabItem(tabName = "dashboard",
-            h2("Dashboard"),
-            fluidRow(
-              column( width = 6,
-                      box(title = "Background information",status = "info", solidHeader = T, width = 12, "The Digitalis Investigation Group (DIG) dataset consists of baseline and outcome data from the main DIG trial. In the main trial, heart failure patients meeting the eligibility criterion and whose ejection fraction was 45% or less were randomized to receive either a placebo or digoxin. Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening heart failure, hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovascular causes." ),
-                      box(title = "Graph of gender split between the two treatment groups", background = "yellow",  width = 12, solidHeader = T, plotlyOutput("genderplot")),
+tabItems(
+  tabItem(tabName = "dashboard",
+          h2("Dashboard"),
+          fluidRow(
+            column( width = 6,
+                    box(title = "Background information",status = "info", solidHeader = T, width = 12, "The Digitalis Investigation Group (DIG) dataset consists of baseline and outcome data from the main DIG trial. In the main trial, heart failure patients meeting the eligibility criterion and whose ejection fraction was 45% or less were randomized to receive either a placebo or digoxin. Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening heart failure, hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovascular causes." ),
+                    box(title = "Graph of gender split between the two treatment groups", background = "yellow",  width = 12, solidHeader = T, plotlyOutput("genderplot")),
             ),
             column( width = 6,
                     box(title = "Graph of patients in each treatment group",background = "olive",  width = 12, solidHeader = T, plotlyOutput("test") )
             )
-            )),
-    tabItem(tabName = "univariate_analysis",
-            h2("Univariate analysis"),
-            fluidRow(
-              box(title = "Variable selection for univariate analysis between treatment groups",status = "warning",width = 12, solidHeader = T, selectInput(inputId = "select_input", label = "Select variable for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Number_of_Hospitalizations', 'Death_Status', "Days_Till_Last_Followup_or_Death", "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death"))),
-              box(title = "Table of analysis for selcted varaible between treatment groups", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("uni_table")),
-              box(title = "Graph of analysis for selcted varaible between treatment groups", background = "maroon", width = 12, solidHeader = T, plotlyOutput("unianalysis_plot"))
-              
-            )
-            ),
-    tabItem(tabName = "bivariate_analysis",
-            h2("Bivariate analysis"),
-            fluidRow(
-              box(title= "", status = "warning",width = 12, solidHeader = T, selectizeInput(inputId = "select_bi", label = "Select variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Number_of_Hospitalizations', 'Death_Status', "Days_Till_Last_Followup_or_Death", "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death","Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 2))), , sliderInput(inputId= "bmi", label = "BMI", min = 18.29, max= 42.913, value = c(20, 22)), sliderInput(inputId = "age", label= "Age", min = 33, max =83, value = c(40, 50))),
-              box(title = "", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("bi_table")),
-              box(title = "", background = "maroon", width = 12, solidHeader = T,plotlyOutput("bi_plot"))
-            )
-      
-    ),
-    tabItem(tabName = "multivariate_analysis",
-            h2("Multivariate analysis"),
-            fluidRow(
-              box(title = "Variable selection for multivariate analysis between treatment groups",status = "warning",width = 12, solidHeader = T, selectizeInput(inputId = "select", label = "Select variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Number_of_Hospitalizations', 'Death_Status', "Days_Till_Last_Followup_or_Death", "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death","Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 3))),
-              box(title = "Table", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("multi_table")),
-              box(title = "Graph", background = "maroon", width = 12, solidHeader = T, plotlyOutput("comparison_plot"))
-            )
-            ),
-    tabItem(tabName = "treatment_groups",
-            h2("Treatment groups baseline characteristics comparison"),
-            fluidRow(
-              box(title = "Variable selection for baseline characteistics comparison between treatment groups",status = "warning",width = 12, solidHeader = T , selectInput(inputId = "selected_variale", label = "Select Baseline Charateristic to Compare", choices = c("Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"))),
-              box( title =  "Table of baseline characteristics", status = "info",width = 12, solidHeader = T , hr(),  DT::dataTableOutput("baseline")),
-              box(title = "Analysis of baseline charaterisitcs between treatment groups",  width = 12,background = "maroon", solidHeader = T, plotlyOutput("treatment_plot")),
-            )
+          )),
+  tabItem(tabName = "univariate_analysis",
+          h2("Univariate analysis"),
+          fluidRow(
+            box(title = "Variable selection for univariate analysis between treatment groups",status = "warning",width = 12, solidHeader = T, selectInput(inputId = "select_input", label = "Select variable for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Number_of_Hospitalizations', 'Death_Status', "Days_Till_Last_Followup_or_Death", "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death"))),
+            box(title = "Table of analysis for selcted varaible between treatment groups", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("uni_table")),
+            box(title = "Graph of analysis for selcted varaible between treatment groups", background = "maroon", width = 12, solidHeader = T, plotlyOutput("unianalysis_plot"))
+            
+          )
+  ),
+  tabItem(tabName = "bivariate_analysis",
+          h2("Bivariate analysis"),
+          fluidRow(
+            box(title= "", status = "warning",width = 12, solidHeader = T, selectizeInput(inputId = "select_bi", label = "Select variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Death_Status', "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death", "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes',  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 2)), sliderInput(inputId= "bmi", label = "BMI", min = 18.29, max= 42.913, value = c(18,19)), sliderInput(inputId = "age", label= "Age", min = 33, max =83, value = c(50,51))),
+            box(title = "", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("bi_table")),
+            box(title = "", background = "maroon", width = 12, solidHeader = T,plotlyOutput("bi_plot"))
+          )
           
-            ),
-    tabItem(tabName = "raw_data",
-            h2("Raw data table"),
-            hr(),
-            DT::dataTableOutput("rawtable"),
-            )
+  ),
+  tabItem(tabName = "multivariate_analysis",
+          h2("Multivariate analysis"),
+          fluidRow(
+            box(title = "Variable selection for multivariate analysis between treatment groups",status = "warning",width = 12, solidHeader = T, selectizeInput(inputId = "select", label = "Select variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Number_of_Hospitalizations', 'Death_Status', "Days_Till_Last_Followup_or_Death", "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death","Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 3))),
+            box(title = "Table", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("multi_table")),
+            box(title = "Graph", background = "maroon", width = 12, solidHeader = T, plotlyOutput("comparison_plot"))
+          )
+  ),
+  tabItem(tabName = "treatment_groups",
+          h2("Treatment groups baseline characteristics comparison"),
+          fluidRow(
+            box(title = "Variable selection for baseline characteistics comparison between treatment groups",status = "warning",width = 12, solidHeader = T , selectInput(inputId = "selected_variale", label = "Select Baseline Charateristic to Compare", choices = c("Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"))),
+            box( title =  "Table of baseline characteristics", status = "info",width = 12, solidHeader = T , hr(),  DT::dataTableOutput("baseline")),
+            box(title = "Analysis of baseline charaterisitcs between treatment groups",  width = 12,background = "maroon", solidHeader = T, plotlyOutput("treatment_plot")),
+          )
+          
+  ),
+  tabItem(tabName = "raw_data",
+          h2("Raw data table"),
+          hr(),
+          DT::dataTableOutput("rawtable"),
   )
-  
+)
+
 )
 
 dashboardPage(
