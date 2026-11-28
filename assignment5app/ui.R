@@ -115,7 +115,7 @@ tabItems(
           h2("Bivariate analysis"),
           fluidRow(
             box(title= "", status = "warning",width = 12, solidHeader = T, selectizeInput(inputId = "select_bi", label = "Select variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Death_Status', "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death", "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes',  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 2)), sliderInput(inputId= "bmi", label = "BMI", min = 18.29, max= 42.913, value = c(18,19)), sliderInput(inputId = "age", label= "Age", min = 33, max =83, value = c(50,51))),
-            box(title = "", status = "info", width = 12, solidHeader = T, tableOutput("bi_table")),
+            box(title = "", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("bi_table")),
             box(title = "", background = "maroon", width = 12, solidHeader = T,plotlyOutput("bi_plot"))
           )
           
