@@ -152,7 +152,7 @@ output$uni_table = DT::renderDataTable({
   data_dig_clean %>% 
     filter(!is.na(.data[[input$select_input]])) %>% 
     group_by(Treatment) %>% 
-    count(Treatment, level = input$select_input, name = "C") %>% 
+    count(Treatment, level = .data[[input$select_input]], name = "C") %>% 
     mutate(Percent = round(C / sum(C) * 100, 1), Total = C)}
     
 }, options = list(searching = F, paging = F))
