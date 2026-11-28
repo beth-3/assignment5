@@ -69,7 +69,6 @@ base_df <- as.data.frame(table_base)
 
 sidebar <- dashboardSidebar(
   width = 300,
-  sidebarSearchForm(textId = "searchText", buttonId = "searchButton", label = "Search..."),
   sidebarMenu(
     menuItem("Dashboard", tabName = "dashboard", icon = icon("dashboard")),
     menuItem("Univariate Analysis", tabName = "univariate_analysis", icon = icon("chart-line")),
@@ -106,8 +105,8 @@ body <- dashboardBody( tags$head(tags$style(HTML('
             h2("Univariate analysis"),
             fluidRow(
               box(title = "Variable selection for univariate analysis between treatment groups",status = "warning",width = 12, solidHeader = T, selectInput(inputId = "select_input", label = "Select variable for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Number_of_Hospitalizations', 'Death_Status', "Days_Till_Last_Followup_or_Death", "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death"))),
-              box(title = "Table", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("uni_table")),
-              box(title = "Graph", background = "maroon", width = 12, solidHeader = T, plotlyOutput("unianalysis_plot"))
+              box(title = "Table of analysis for selcted varaible between treatment groups", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("uni_table")),
+              box(title = "Graph of analysis for selcted varaible between treatment groups", background = "maroon", width = 12, solidHeader = T, plotlyOutput("unianalysis_plot"))
               
             )
             ),
