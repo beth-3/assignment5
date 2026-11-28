@@ -150,9 +150,9 @@ output$uni_table = DT::renderDataTable({
       summarise(Mean = mean(svariable, na.rm = T), Min = min(svariable, na.rm = T), Max = max(svariable, na.rm = T), SD = sd(svariable, na.rm = T), IQR = IQR(svariable, na.rm = T), Median = median(svariable, na.rm = T))
   }else{
   data_dig_clean %>% 
-    filter(!is.na(svariable)) %>% 
+    filter(!is.na(.data[[input$select_input]])) %>% 
     group_by(Treatment) %>% 
-    count(Treatment, level = svariable, name = "C") %>% 
+    count(Treatment, level = input$select_input, name = "C") %>% 
     mutate(Percent = round(C / sum(C) * 100, 1), Total = C)}
     
 }, options = list(searching = F, paging = F))
