@@ -187,14 +187,15 @@ function(input, output, session){
   }) 
   data_dig_clean2 <- reactive({data_dig_clean %>% 
       filter(Body_Mass_Index >= input$bmi[1] & Body_Mass_Index <= input$bmi[2]) %>% 
-      filter(Age >= input$age[1] & Age <= input$age[2])
+      filter(Age >= input$age[1] & Age <= input$age[2]) %>% 
+      filter(Heart_Rate >= input$heart[1] & Heart_Rate <= input$heart[2])
   })
   output$bi_plot = renderPlotly({
     req(length(input$select_bi) >=2)
     y <- ggplot(data_dig_clean2(), aes(
       x = .data[[input$select_bi[1]]], fill = .data[[input$select_bi[2]]])) +
       theme_gray() +
-      geom_bar(alpha = 0.6, size = 1, position = "dodge") +
+      geom_bar(alpha = 0.6, size = 1, position = "dodge", na.rm = T) +
       theme_grey() +
       facet_wrap(~Treatment) +
       scale_fill_manual(values = c("peachpuff", "seagreen", "royalblue", "gold", "hotpink2"))
@@ -205,10 +206,9 @@ function(input, output, session){
         bi1 <- input$select_bi[1]
         bi2 <- input$select_bi[2]
       data_dig_clean2() %>% 
+        filter(!is.na(.data[[bi1]]),!is.na(.data[[bi2]]), !is.na(Treatment)) %>%
         group_by(Treatment) %>%
-        filter(!is.na(.data[[input$select_bi]]), !is.na(Treatment)) %>%
-        count(Treatment, level = .data[[input$select_bi[1]]], levle2 = .data[[input$select_bi[2]]], name = "Total") %>% 
+        count(Variable_1 = .data[[bi1]], Variable_2 = .data[[bi2]], name = "Total") %>%
         mutate(Percent = round(Total / sum(Total) * 100, 1))
-
   })
 }
