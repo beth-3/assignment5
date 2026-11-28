@@ -174,5 +174,12 @@ output$uni_table = DT::renderDataTable({
          scale_colour_brewer()
      }
    })
-     
-  }
+    output$comparison_plot = renderPlotly({
+      req(input$select) 
+    t <- ggplot(data_dig_clean, aes(
+      x = .data[[input$select[1]]], y = .data[[input$select[2]]], shape = .data[[input$select[3]]])) +
+      theme_grey() +
+      geom_point(alpha = 0.8, size = 1) +
+      facet_wrap(~Treatment)
+    ggplotly(t)
+ }) }
