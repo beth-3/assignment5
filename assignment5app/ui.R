@@ -129,10 +129,10 @@ tabItems(
   tabItem(tabName = "analysis",
           h2("Outcomes"),
           fluidRow(
-            box(title = "Graph", background = "maroon",height = 600,width = 6, solidHeader = T, plotlyOutput("deathoralive")),
-            box(title = "Graph", background = "blue",  height = 600,width = 6, solidHeader = T, plotlyOutput("reasond") ),
+            box(title = "Graph", background = "maroon",height = 600,width = 6, solidHeader = T, plotlyOutput("deathoralive", height = 525)),
+            box(title = "Graph", background = "blue",  height = 600,width = 6, solidHeader = T, plotlyOutput("reasond", height = 525) ),
             box(title = "Graph", background = "orange",height = 600, width = 6, solidHeader = T, plotlyOutput("deathc", height = 525)),
-            box(title = "Graph", background = "green", height= 600, width = 6, solidHeader = T, selectInput(inputId = "curve", label = "Select under lying variable for survival curve",choices = c("Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion")),plotlyOutput("curvedeath", height = 500))
+            box(title = "Graph", background = "green", height= 600, width = 6, solidHeader = T, selectInput(inputId = "curve", label = "Select under lying variable for survival curve",choices = c("Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion")),plotlyOutput("curvedeath", height = 450))
           )
   ),
   tabItem(tabName = "treatment_groups",
