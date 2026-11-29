@@ -129,13 +129,16 @@ tabItems(
   tabItem(tabName = "analysis",
           h2("Outcomes"),
           fluidRow(
-            box(title = "Graph of mortality status between treatment groups", background = "maroon",height = 600,width = 6, solidHeader = T, plotlyOutput("deathoralive", height = 525)),
-            box(title = "Graph of reason for death", background = "blue",  height = 600,width = 6, solidHeader = T, plotlyOutput("reasond", height = 525) ),
-            ),
-            box(title = "Graph of cumulative mortality over the trial between treatment groups", background = "orange",height = 600, width = 6, solidHeader = T, plotlyOutput("deathc", height = 525)),
-            box(title = "Graph of cumulative mortality over the trial between treatment groups for selected variable", background = "green", height= 600, width = 6, solidHeader = T, selectInput(inputId = "curve", label = "Select under lying variable for cumulative mortality curve",choices = c("Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion")),plotlyOutput("curvedeath", height = 450)),
-            box(title = "Graph of patient follow up duration in months or death", background = "yellow", width = 12, height= 600, solidheader = T, plotlyOutput("follow_up", height = 525) )
+            tabBox(title = "Mortality", height = 600, width = 12, background = "maroon",
+                tabPanel(title = "Graph of mortality status between treatment groups", plotlyOutput("deathoralive", height = 525)),
+                tabPanel(title = "Graph of reason for death", plotlyOutput("reasond", height = 525) ),
+                tabPanel(title = "Graph of patient follow up duration in months or death", plotlyOutput("follow_up", height = 525) )
+            )),
+            fluidRow(
+              box(title = "Graph of cumulative mortality over the trial between treatment groups", background = "orange",height = 600, width = 6, solidHeader = T, plotlyOutput("deathc", height = 525)),
+              box(title = "Graph of cumulative mortality over the trial between treatment groups for selected variable", background = "green", height= 600, width = 6, solidHeader = T, selectInput(inputId = "curve", label = "Select under lying variable for cumulative mortality curve",choices = c("Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion")),plotlyOutput("curvedeath", height = 450)),
           
+            )        
   ),
   tabItem(tabName = "treatment_groups",
           h2("Treatment groups baseline characteristics comparison"),
