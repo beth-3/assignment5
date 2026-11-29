@@ -111,13 +111,18 @@ tabItems(
           h2("Multivariate analysis"),
           fluidRow(
             box(title= "Variable selection for analysis", status = "warning",width = 12, solidHeader = T, selectizeInput(inputId = "select_bi", label = "Select two variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Death_Status', "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death", "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes',  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 2, minItems = 2)), sliderInput(inputId= "bmi", label = "BMI", min = 18.29, max= 42.913, value = c(18,19)), sliderInput(inputId = "age", label= "Age", min = 33, max =83, value = c(50,51)), sliderInput(inputId = "heart", label= "Heart rate", min = 40, max =156, value = c(80,90)),sliderInput(inputId= "systolic", label = "Systolic BP", min = 74, max= 220, value = c(110,120)), sliderInput(inputId = "diastolic", label= "Diastolic BP", min = 25, max =184, value = c(80, 90)), sliderInput(inputId = "dose", label= "Dose of placebo or digoxin", min = 0, max =0.5, value = c(0, 0.125))),
-            box(title = "Data table for selected variables ", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("bi_table")),
-            box(title = "Graph for selected variables", background = "maroon", width = 12, solidHeader = T,plotlyOutput("bi_plot"))
+            box(title = "Table for multivariate analysis of selected variables between treatment groups", status = "info", width = 12, solidHeader = T, hr(), DT::dataTableOutput("bi_table")),
+            box(title = "Graph for multivariate analysis of selected variables between treatment groups", background = "maroon", width = 12, solidHeader = T,plotlyOutput("bi_plot"))
           )
           
   ),
   tabItem(tabName = "hosps", 
-          h2("Hospilizations")
+          h2("Hospilizations"),
+          fluidRow(
+            box(title = "Graph of number of hospitilizations caused by different variables", background = "maroon", width = 6, solidHeader = T, selectInput(inputId = "hosp_var", label = "Choose cause of hospitilization variable", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp')),plotlyOutput("hosp")),
+            box(title = "Graph of total number of hospitilization", background = "blue", width = 6, solidHeader = T, plotlyOutput("nhosp")),
+            box(title = "Graph of days till hospitilzation caused by selected variable", background = "orange", width = 12, selectInput(inputId = "hospday", label = "Choose hospilization cause", choices = c("Age")), plotlyOutput("dayshosp"))
+            )
     
   ),
   
@@ -125,7 +130,9 @@ tabItems(
           h2("Outcomes"),
           fluidRow(
             box(title = "Graph", background = "maroon", width = 6, solidHeader = T, plotlyOutput("deathoralive")),
-            box(title = "Graph", background = "blue",  width = 6, solidHeader = T, plotlyOutput("reasond") )
+            box(title = "Graph", background = "blue",  width = 6, solidHeader = T, plotlyOutput("reasond") ),
+            box(title = "Graph", background = "orange", width = 6, solidHeader = T, plotlyOutput("deathc")),
+            box(title = "Graph", background = "green", width = 6, solidHeader = T, selectInput(inputId = "curve", label = "Select under lying variable for survival curve",choices = c("Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion")),plotlyOutput("curvedeath"))
           )
   ),
   tabItem(tabName = "treatment_groups",
