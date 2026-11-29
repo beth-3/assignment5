@@ -219,4 +219,34 @@ function(input, output, session){
         mutate(Percent = round(Total / sum(Total) * 100, 1)) %>% 
         rename(!!bi1 := Variable_1, !!bi2 := Variable_2)
   })
+    output$deathoralive = renderPlotly({
+      deadalive <- data_dig_clean %>% 
+        group_by(Treatment, Death_Status) %>% 
+        summarise(count = n(), .groups = "drop_last") %>% 
+        mutate(Percent = (count / sum(count)) * 100) %>% 
+        ggplot(aes(
+          x = Death_Status, y = Percent, fill = Death_Status)) +
+        geom_bar(alpha = 0.8, position = "dodge", stat = "identity") + 
+        facet_wrap(~Treatment) + 
+        scale_fill_manual(values = c("red", "green"))
+        
+      ggplotly(deadalive)
+    }) 
+    output$reasond = renderPlotly({
+      reasondead <- data_dig_clean %>% 
+        filter(!is.na(Cause_of_Death)) %>%
+        group_by(Treatment, Cause_of_Death) %>% 
+        summarise(count = n()) %>% 
+        ggplot(aes(
+          x = Cause_of_Death, y = count, fill = Cause_of_Death
+        ))+
+        geom_bar(alpha = 0.8, stat = "identity", position = "dodge") +
+        facet_wrap(~Treatment) +
+        scale_fill_manual(values = c("brown2", "chocolate2", "darkgoldenrod2", "darkolivegreen1", "cyan1")) +
+        theme_grey()
+      
+        
+      ggplotly(reasondead)
+        
+    })
 }
