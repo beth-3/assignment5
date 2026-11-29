@@ -31,3 +31,10 @@ Treatment vs placebo baseline charact. Table
 •	Pedema
 •	Actlimit
 , dashboard to include total patients, possibly select number of male / female total.
+Outcomes Tab:
+Alive vs Dead by Treatment group (Plotly)
+Causes of death between treatment groups (Plotly)
+Hosp tab: 
+Hospitalizations vs non hospitalizations
+Reasons for hosp compared to total hosp.
+look at days until hospital
