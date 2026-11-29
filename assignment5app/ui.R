@@ -136,7 +136,7 @@ tabItems(
             )),
             fluidRow(
               box(title = "Graph of cumulative mortality over the trial between treatment groups", background = "orange",height = 600, width = 6, solidHeader = T, plotlyOutput("deathc", height = 525)),
-              box(title = "Graph of cumulative mortality over the trial between treatment groups for selected variable", background = "green", height= 600, width = 6, solidHeader = T, selectInput(inputId = "curve", label = "Select under lying variable for cumulative mortality curve",choices = c("Age", "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion")),plotlyOutput("curvedeath", height = 450)),
+              box(title = "Graph of cumulative mortality over the trial between treatment groups for selected variable", background = "green", height= 600, width = 6, solidHeader = T, selectInput(inputId = "curve", label = "Select under lying variable for cumulative mortality curve",choices = c( "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion")),plotlyOutput("curvedeath", height = 450)),
           
             )        
   ),
