@@ -263,4 +263,29 @@ function(input, output, session){
       ggplotly(Mortality_Month)
       
     })
+    output$nhosp = renderPlotly({
+      nho <- data_dig_clean %>% 
+        group_by(Treatment, Any_Hospitalization_Hosp) %>%
+        summarise(Count = n()) %>% 
+        mutate(Percent = (Count / sum(Count)) * 100) %>%
+        ggplot(aes(
+          x = Any_Hospitalization_Hosp, y = Percent, fill = Any_Hospitalization_Hosp)) +
+        geom_bar(alpha = 1, stat = "identity", position = "dodge") +
+        facet_wrap(~Treatment) + 
+        scale_fill_manual(values = c("purple", "forestgreen"))
+      ggplotly(nho)
+    })
+    output$hosp = renderPlotly({
+      hospvar <- data_dig_clean %>% 
+        ggplot(aes(
+          x = .data[[input$hosp_var]], y = 100*(after_stat(count))/tapply(after_stat(count), ..x.. ,sum)[..x..], 
+          fill = Any_Hospitalization_Hosp)) +
+        geom_bar(alpha = 0.8, position = "dodge") +
+        facet_wrap(~Treatment) + 
+        labs(title = "Association between selected variable and Hospitalizations", x = input$hosp_var, y = "Percent")
+      ggplotly(hospvar)
+      
+      
+    })
+      
 }
