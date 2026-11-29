@@ -93,10 +93,10 @@ tabItems(
           fluidRow(
             column( width = 6,
                     box(title = "Background information",status = "info", solidHeader = T, width = 12, "The Digitalis Investigation Group (DIG) dataset consists of baseline and outcome data from the main DIG trial. In the main trial, heart failure patients meeting the eligibility criterion and whose ejection fraction was 45% or less were randomized to receive either a placebo or digoxin. Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening heart failure, hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovascular causes." ),
-                    box(title = "Graph of gender split between the two treatment groups", background = "yellow",  width = 12, height = 550, solidHeader = T, plotlyOutput("genderplot", height = 475)),
+                    box(title = "Graph of gender split between the two treatment groups", background = "maroon",  width = 12, height = 550, solidHeader = T, plotlyOutput("genderplot", height = 475)),
             ),
             column( width = 6,
-                    box(title = "Graph of patients in each treatment group",background = "olive", width = 12, height = 550, solidHeader = T, plotlyOutput("test", height = 475) )
+                    box(title = "Graph of patients in each treatment group",background = "yellow", width = 12, height = 550, solidHeader = T, plotlyOutput("test", height = 475) )
             )
           )),
   tabItem(tabName = "univariate_analysis",
