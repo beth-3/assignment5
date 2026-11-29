@@ -160,21 +160,23 @@ function(input, output, session){
   }, options = list(searching = F, paging = F))
   
   output$unianalysis_plot = renderPlotly({
+    v1 <- data_dig_clean[[input$select_input]]
     req(input$select_input)
-    if(is.numeric(input$select_input)){
+    if(is.numeric(v1)){
       w <- ggplot(data_dig_clean, aes(
         x = Treatment, y = .data[[input$select_input]], fill = Treatment)) +
         geom_boxplot(alpha = 0.8, na.rm = T) +
         theme_grey() + 
-        scale_fill_gradient()
+        scale_fill_brewer(palette = "Set2")
       
     }else{
       w <- ggplot(data_dig_clean, aes(
         x = Treatment, fill = .data[[input$select_input]])) +
         geom_bar(position = "dodge", na.rm = T) +
         theme_grey() +
-        scale_colour_brewer()
+        scale_fill_manual(values = c("darkorchid2", "aquamarine2", "darkslategray3", "deeppink", "dodgerblue3"))
     }
+    ggplotly(w)
   })
   output$comparison_plot = renderPlotly({
     req(input$select) 
