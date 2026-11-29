@@ -191,7 +191,11 @@ function(input, output, session){
   data_dig_clean2 <- reactive({data_dig_clean %>% 
       filter(Body_Mass_Index >= input$bmi[1] & Body_Mass_Index <= input$bmi[2]) %>% 
       filter(Age >= input$age[1] & Age <= input$age[2]) %>% 
-      filter(Heart_Rate >= input$heart[1] & Heart_Rate <= input$heart[2])
+      filter(Heart_Rate >= input$heart[1] & Heart_Rate <= input$heart[2]) %>% 
+      filter(Systolic_BP >= input$systolic[1] & Systolic_BP <= input$systolic[2]) %>% 
+      filter(Diastolic_BP >= input$diastolic[1] & Diastolic_BP <= input$diastolic) %>% 
+      filter(Dose_of_Digoxin_or_Placebo_Prescribed >= input$dose[1] & Dose_of_Digoxin_or_Placebo_Prescribed <= input$dose[2])
+    
   })
   output$bi_plot = renderPlotly({
     req(length(input$select_bi) >=2)
