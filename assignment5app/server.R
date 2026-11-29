@@ -212,6 +212,7 @@ function(input, output, session){
         filter(!is.na(.data[[bi1]]),!is.na(.data[[bi2]]), !is.na(Treatment)) %>%
         group_by(Treatment) %>%
         count(Variable_1 = .data[[bi1]], Variable_2 = .data[[bi2]], name = "Total") %>%
-        mutate(Percent = round(Total / sum(Total) * 100, 1))
+        mutate(Percent = round(Total / sum(Total) * 100, 1)) %>% 
+        rename(!!bi1 := Variable_1, !!bi2 := Variable_2)
   })
 }
