@@ -206,6 +206,7 @@ function(input, output, session){
       theme_gray() +
       geom_bar(alpha = 0.6, size = 1, position = "dodge", na.rm = T) +
       theme_grey() +
+      labs(y = "Number of Patients") +
       facet_wrap(~Treatment) +
       scale_fill_manual(values = c("peachpuff", "seagreen", "royalblue", "gold", "hotpink2"))
     ggplotly(y)
@@ -244,6 +245,7 @@ function(input, output, session){
         ))+
         geom_bar(alpha = 0.8, stat = "identity", position = "dodge") +
         facet_wrap(~Treatment) +
+        labs(title = "Reasons for death and number of patients in each category", y = "Number of Patients") +
         scale_fill_manual(values = c("brown2", "chocolate2", "darkgoldenrod2", "darkolivegreen1", "cyan1")) +
         theme_grey()
       
@@ -259,6 +261,7 @@ function(input, output, session){
       Mortality_Month <- ggplot(d_risk, aes(
         x = Month, y = 100*cumulative_mortality, colour = Treatment)) + 
         geom_line(linewidth = 0.8) + 
+        labs(title = "Cumulative Mortality shwon over Months", y = "Cumulative Mortality Rate") +
         scale_colour_manual(values = c("slateblue4", "orangered3"))
         theme_minimal()
       ggplotly(Mortality_Month)
@@ -285,9 +288,10 @@ function(input, output, session){
           summarise(count = n(), .groups = "drop") %>%
           ggplot(aes(
             x = .data[[input$hospday]], y = count, fill = Treatment)) + 
-          geom_bar(alpha = 0.8, na.rm = T, position = "dodge", stat = "identity") +
+          geom_bar(alpha = 1, na.rm = T, position = "dodge", stat = "identity") +
           theme_grey() + 
           facet_wrap(~Treatment) +
+          labs(title = "Days until hospitalization due to selected variables", y = "Number of Patients")+
           scale_fill_manual(values = c("firebrick1", "dodgerblue1"))
         ggplotly(days_hosp)
       })
