@@ -69,7 +69,7 @@ sidebar <- dashboardSidebar(
     menuItem("Dashboard", tabName = "dashboard", icon = icon("dashboard")),
     menuItem("Univariate Analysis", tabName = "univariate_analysis", icon = icon("chart-simple")),
     menuItem("Multivariate Analysis", tabName = "multivariate_analysis", icon = icon("chart-line")),
-    menuItem("Hospilizations", tabName = "hosps", icon = icon("hospital")),
+    menuItem("Hospitalizations", tabName = "hosps", icon = icon("hospital")),
     menuItem("Outcomes", tabName = "analysis", icon = icon("skull-crossbones")), 
     menuItem("Baseline characteristics comparison", tabName = "treatment_groups", icon = icon("table-columns")),
     menuItem("Raw data", tabName = "raw_data", icon = icon("table"))
@@ -118,7 +118,7 @@ tabItems(
           
   ),
   tabItem(tabName = "hosps", 
-          h2("Hospilizations"),
+          h2("Hospitalizations"),
           fluidRow(
             tabBox(title = "Hospitalizations", height = 600, width = 12,
             tabPanel(title = "Graph of number of hospitalizations caused by different variables", selectInput(inputId = "hosp_var", label = "Choose cause of hospitalization variable", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp')),plotlyOutput("hosp", height = 450)),
@@ -133,13 +133,11 @@ tabItems(
             tabBox(title = "Mortality", height = 600, width = 12,
                 tabPanel(title = "Graph of mortality status between treatment groups", plotlyOutput("deathoralive", height = 525)),
                 tabPanel(title = "Graph of reason for death", plotlyOutput("reasond", height = 525) ),
-                tabPanel(title = "Graph of patient follow up duration in months or death", plotlyOutput("follow_up", height = 525) )
-            )),
-            fluidRow(
-              box(title = "Graph of cumulative mortality over the trial between treatment groups", background = "orange",height = 600, width = 6, solidHeader = T, plotlyOutput("deathc", height = 525)),
-              box(title = "Graph of cumulative mortality over the trial between treatment groups for selected variable", background = "green", height= 600, width = 6, solidHeader = T, selectInput(inputId = "curve", label = "Select under lying variable for cumulative mortality curve",choices = c( "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion")),plotlyOutput("curvedeath", height = 450)),
-          
-            )        
+                tabPanel(title = "Graph of patient follow up duration in months or death", plotlyOutput("follow_up", height = 525) ),
+                tabPanel(title = "Graph of cumulative mortality over the trial between treatment groups", plotlyOutput("deathc", height = 525)),
+                )
+                 )
+                   
   ),
   tabItem(tabName = "treatment_groups",
           h2("Treatment groups baseline characteristics comparison"),
