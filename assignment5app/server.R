@@ -252,10 +252,10 @@ function(input, output, session){
         
       ggplotly(reasondead)
         
-    })
+    }) 
     output$deathc = renderPlotly({
       data_dig_clean3 <- data_dig_clean %>% 
-        mutate(D_Status = ifelse(Death_Status == "Death", 1, 0), Month = round(Days_Till_Last_Followup_or_Death / 30)) 
+        mutate(D_Status = ifelse(Death_Status == "Death", 1, 0), Month = round(Days_Till_Last_Followup_or_Death / 30))
       survfit_datadig3 = summary(survfit(Surv(Month, D_Status) ~Treatment, data = data_dig_clean3))
       d_risk <- data.frame(Month=survfit_datadig3$time, cumulative_mortality = 1 - survfit_datadig3$surv, Treatment = survfit_datadig3$strata)
       Mortality_Month <- ggplot(d_risk, aes(
@@ -294,5 +294,17 @@ function(input, output, session){
           labs(title = "Days until hospitalization due to selected variables", y = "Number of Patients")+
           scale_fill_manual(values = c("firebrick1", "dodgerblue1"))
         ggplotly(days_hosp)
+      })
+      output$follow_up = renderPlotly({
+        data_dig_clean3 <- data_dig_clean %>% 
+          mutate(D_Status = ifelse(Death_Status == "Death", 1, 0), Month = round(Days_Till_Last_Followup_or_Death / 30))
+        followup <- ggplot(data_dig_clean3, aes(
+          x = Month, fill = Death_Status)) +
+          geom_bar(alpha = 0.8) + 
+          scale_fill_manual(values = c("aquamarine3", "coral3")) +
+          theme_grey() +
+          labs(y = "Number of Patients")
+        
+        ggplotly(followup)
       })
 }
