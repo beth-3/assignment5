@@ -41,3 +41,4 @@ look at days until hospital
 
 
 GET RIDE OF NA IN DATA KEY
+change count to no of patients
