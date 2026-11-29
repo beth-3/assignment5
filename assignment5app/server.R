@@ -13,6 +13,7 @@ library(shinydashboard)
 library(shinyWidgets)
 library(tidyverse)
 library(plotly)
+library(survival)
 
 # Define server logic required to draw a histogram
 data_dig <- read.csv("DIG-1.csv")
@@ -248,5 +249,18 @@ function(input, output, session){
         
       ggplotly(reasondead)
         
+    })
+    output$deathc = renderPlotly({
+      data_dig_clean3 <- data_dig_clean %>% 
+        mutate(D_Status = ifelse(Death_Status == "Death", 1, 0), Month = round(Days_Till_Last_Followup_or_Death / 30)) 
+      survfit_datadig3 = summary(survfit(Surv(Month, D_Status) ~Treatment, data = data_dig_clean3))
+      d_risk <- data.frame(Month=survfit_datadig3$time, cumulative_mortality = 1 - survfit_datadig3$surv, Treatment = survfit_datadig3$strata)
+      Mortality_Month <- ggplot(d_risk, aes(
+        x = Month, y = 100*cumulative_mortality, colour = Treatment)) + 
+        geom_line(linewidth = 0.8) + 
+        scale_colour_manual(values = c("slateblue4", "orangered3"))
+        theme_minimal()
+      ggplotly(Mortality_Month)
+      
     })
 }
