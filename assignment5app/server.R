@@ -144,7 +144,7 @@ function(input, output, session){
   })
   output$uni_table = DT::renderDataTable({
     req(input$select_input)
-    svariable <- data_dig_clean[[input$select_input]]
+    svariable <- reactive(data_dig_clean[[input$select_input]])
     if(is.numeric(svariable)){
       data_dig_clean %>% 
         filter(!is.na(svariable)) %>%
@@ -154,8 +154,9 @@ function(input, output, session){
       data_dig_clean %>% 
         filter(!is.na(.data[[input$select_input]])) %>% 
         group_by(Treatment) %>% 
-        count(Treatment, level = .data[[input$select_input]], name = "Count") %>% 
-        mutate(Percent = round(Count / sum(Count) * 100, 1))}
+        count(Treatment, svariable = .data[[input$select_input]], name = "Count") %>% 
+        mutate(Percent = round(Count / sum(Count) * 100, 1)) %>% 
+        rename(!!input$select_input := svariable)}
     
   }, options = list(searching = F, paging = F))
   
