@@ -270,6 +270,7 @@ function(input, output, session){
           fill = Any_Hospitalization_Hosp)) +
         geom_bar(alpha = 0.8, position = "dodge") +
         facet_wrap(~Treatment) + 
+        scale_fill_manual(values = c("purple3", "forestgreen")) +
         labs(title = "Association between selected variable and Hospitalizations", x = input$hosp_var, y = "Percent")
       ggplotly(hospvar)
       
