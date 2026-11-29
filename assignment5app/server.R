@@ -301,10 +301,11 @@ function(input, output, session){
         followup <- ggplot(data_dig_clean3, aes(
           x = Month, fill = Death_Status)) +
           geom_bar(alpha = 0.8) + 
-          scale_fill_manual(values = c("aquamarine3", "coral3")) +
+          scale_fill_manual(values = c("green", "red")) +
           theme_grey() +
           labs(y = "Number of Patients")
         
         ggplotly(followup)
       })
+      
 }
