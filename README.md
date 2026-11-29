@@ -38,3 +38,6 @@ Hosp tab:
 Hospitalizations vs non hospitalizations
 Reasons for hosp compared to total hosp.
 look at days until hospital
+
+
+GET RIDE OF NA IN DATA KEY
