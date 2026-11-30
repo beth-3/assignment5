@@ -75,7 +75,7 @@ function(input, output, session){
   output$rawtable = DT::renderDataTable(data_dig, server = F, selection = 'single', options = list(scrollX = T))
   output$genderplot = renderPlotly({
     a <- ggplot(data_dig_clean, aes(x = Treatment,  fill = Treatment)) + 
-      labs(title = "Gender split by treatment group", x = "Treatment", y = "Count") + 
+      labs(title = "Gender split by treatment group", x = "Treatment", y = "Number of Patients") + 
       facet_wrap(~Sex) +
       geom_bar(position = "dodge", na.rm = T) +
       scale_fill_manual(values = c("pink", "paleturquoise3")) +
@@ -113,9 +113,9 @@ function(input, output, session){
     else {
       data_dig_clean %>%
         filter(!is.na(Treatment), !is.na(selectedcol)) %>%
-        count(Treatment, Level = .data[[input$selected_variale]], name = "N") %>%
+        count(Treatment, Level = .data[[input$selected_variale]], name = "Number_of_Patients") %>%
         group_by(Treatment) %>%
-        mutate(Percent = round(N / sum(N) * 100, 1)) %>%
+        mutate(Percent = round(Number_of_Patients / sum(Number_of_Patients) * 100, 1)) %>%
         ungroup()
     }
     
