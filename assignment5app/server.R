@@ -163,8 +163,8 @@ function(input, output, session){
   }, options = list(searching = F, paging = F))
   
   output$unianalysis_plot = renderPlotly({
-    v1 <- data_dig_clean[[input$select_input]]
     req(input$select_input)
+    v1 <- data_dig_clean[[input$select_input]]
     if(is.numeric(v1)){
       w <- ggplot(data_dig_clean, aes(
         x = Treatment, y = .data[[input$select_input]], fill = Treatment)) +
@@ -173,13 +173,15 @@ function(input, output, session){
         theme_grey() + 
         scale_fill_brewer(palette = "Set2")
       
-    }else{
-      w <- ggplot(data_dig_clean, aes(
+    }else{ 
+      data_clean <- data_dig_clean %>% 
+        filter(!is.na(.data[[input$select_input]]))
+      w <- ggplot(data_clean, aes(
         x = Treatment, fill = .data[[input$select_input]])) +
         geom_bar(position = "dodge", na.rm = T) +
         labs(x = "Treatment", y = "Number of Patients") +
         theme_grey() +
-        scale_fill_manual(values = c("darkorchid2", "aquamarine2", "darkslategray3", "deeppink", "dodgerblue3"))
+        scale_fill_manual(values = c("firebrick2", "darkorange", "gold", "palegreen2", "royalblue2"))
     }
     ggplotly(w)
   })
