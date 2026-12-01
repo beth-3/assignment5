@@ -156,8 +156,8 @@ function(input, output, session){
       data_dig_clean %>% 
         filter(!is.na(.data[[input$select_input]])) %>% 
         group_by(Treatment) %>% 
-        count(Treatment, svariable = .data[[input$select_input]], name = "Count") %>% 
-        mutate(Percent = round(Count / sum(Count) * 100, 1)) %>% 
+        count(Treatment, svariable = .data[[input$select_input]], name = "Number_of_Patients") %>% 
+        mutate(Percent = round(Number_of_Patients / sum(Number_of_Patients) * 100, 1)) %>% 
         rename(!!input$select_input := svariable)}
     
   }, options = list(searching = F, paging = F))
@@ -169,6 +169,7 @@ function(input, output, session){
       w <- ggplot(data_dig_clean, aes(
         x = Treatment, y = .data[[input$select_input]], fill = Treatment)) +
         geom_boxplot(alpha = 0.8, na.rm = T) +
+        labs(x = "Treatment") +
         theme_grey() + 
         scale_fill_brewer(palette = "Set2")
       
@@ -176,6 +177,7 @@ function(input, output, session){
       w <- ggplot(data_dig_clean, aes(
         x = Treatment, fill = .data[[input$select_input]])) +
         geom_bar(position = "dodge", na.rm = T) +
+        labs(x = "Treatment", y = "Number of Patients") +
         theme_grey() +
         scale_fill_manual(values = c("darkorchid2", "aquamarine2", "darkslategray3", "deeppink", "dodgerblue3"))
     }
