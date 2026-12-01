@@ -265,7 +265,7 @@ function(input, output, session){
       Mortality_Month <- ggplot(d_risk, aes(
         x = Month, y = 100*cumulative_mortality, colour = Treatment)) + 
         geom_line(linewidth = 0.8) + 
-        labs(title = "Cumulative Mortality shwon over Months", y = "Cumulative Mortality Rate") +
+        labs(title = "Cumulative Mortality shown over Months", y = "Cumulative Mortality Rate") +
         scale_colour_manual(values = c("slateblue4", "orangered3"))
         theme_minimal()
       ggplotly(Mortality_Month)
