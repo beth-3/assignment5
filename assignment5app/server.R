@@ -133,10 +133,12 @@ function(input, output, session){
       ggplotly(l)
     }
     else{
-      l <- ggplot(data_dig_clean, aes(x = Treatment, fill = .data[[input$selected_variale]])) +
+      data_dig_cleanerv <- data_dig_clean %>% 
+        filter(!is.na(Treatment), !is.na(.data[[input$selected_variale]]))
+      l <- ggplot(data_dig_cleanerv, aes(x = Treatment, fill = .data[[input$selected_variale]])) +
         geom_bar(position = "dodge", na.rm = T) +
         theme_grey() +
-        scale_fill_viridis_d(option = "magma") +
+        scale_fill_manual(values = c("royalblue3", "plum", "firebrick")) +
         labs(title = "Variable vs Treatment", x = "Treatment Type", y = input$selected_variale)
       
       
