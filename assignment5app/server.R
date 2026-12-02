@@ -113,7 +113,7 @@ function(input, output, session){
     else {
       data_dig_clean %>%
         filter(!is.na(Treatment), !is.na(selectedcol)) %>%
-        count(Treatment, Level = .data[[input$selected_variale]], name = "Number_of_Patients") %>%
+        count(Treatment, Category = .data[[input$selected_variale]], name = "Number_of_Patients") %>%
         group_by(Treatment) %>%
         mutate(Percent = round(Number_of_Patients / sum(Number_of_Patients) * 100, 1)) %>%
         ungroup()
@@ -181,7 +181,7 @@ function(input, output, session){
         geom_bar(position = "dodge", na.rm = T) +
         labs(x = "Treatment", y = "Number of Patients") +
         theme_grey() +
-        scale_fill_manual(values = c("firebrick2", "darkorange", "gold", "palegreen2", "royalblue2"))
+        scale_fill_manual(values = c("brown2", "chocolate2", "darkgoldenrod2", "darkolivegreen1", "cyan1"))
     }
     ggplotly(w)
   })
