@@ -207,7 +207,11 @@ function(input, output, session){
   })
   output$bi_plot = renderPlotly({
     req(length(input$select_bi) >=2)
-    y <- ggplot(data_dig_clean2(), aes(
+    bi1 <- input$select_bi[1]
+    bi2 <- input$select_bi[2]
+    data_dig_cleaner2 <- data_dig_clean2() %>%
+      filter(!is.na(.data[[bi1]]), !is.na(.data[[bi2]]))
+    y <- ggplot(data_dig_cleaner2, aes(
       x = .data[[input$select_bi[1]]], fill = .data[[input$select_bi[2]]])) +
       theme_gray() +
       geom_bar(alpha = 0.6, size = 1, position = "dodge", na.rm = T) +
