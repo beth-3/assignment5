@@ -203,7 +203,7 @@ tabItems(
 
 dashboardPage(
   skin = "purple",
-  dashboardHeader(title = "Data analysis of digioxin treatment trial", titleWidth = 450),
+  dashboardHeader(title = "Data analysis of digoxin treatment trial", titleWidth = 450),
   sidebar,
   body
 )
