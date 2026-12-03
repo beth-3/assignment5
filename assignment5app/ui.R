@@ -93,7 +93,7 @@ body <- dashboardBody( tags$head(tags$style(HTML('
      font-size: 18px;
      }
      .nav-tabs-custom{
-     font-size: 18px;
+     font-size: 17px;
      }
 '))
                                  
@@ -105,7 +105,7 @@ tabItems(
              width = 6,
              box(title = "Background information",status = "primary", solidHeader = T, width = 12,
                         "The Digitalis Investigation Group (DIG) dataset consists of baseline and outcome data from the main DIG trial. In the main trial, heart failure patients meeting the eligibility criterion and whose ejection fraction was 45% or less were randomized to receive either a placebo or digoxin. Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening heart failure, hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovascular causes." ),
-               infoBox("Total Number of Patients", 69 * 100, icon = icon('users'), color = "maroon", width = 6),
+               infoBox("Total Number of Patients", 68 * 100, icon = icon('users'), color = "maroon", width = 6),
              infoBox("Digoxin", title = "Drug Studied", icon = icon('tablets'), color = "green", width = 6),
             ),
             fluidRow( width = 6,
