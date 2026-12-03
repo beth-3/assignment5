@@ -87,7 +87,7 @@ function(input, output, session){
     p <- ggplot(data_digTRTMT, aes(x = Treatment, y = Proportion_Patients, fill = Treatment)) +
       geom_col() +
       labs(title = "Number of patients in each treatment group", y = "No. of patients", ) +
-      scale_fill_manual(values = c("royalblue2", "plum3")) +
+      scale_fill_manual(values = c("green", "plum3")) +
       theme_grey()+
       theme(
         plot.title = element_text(size  = 11))
@@ -183,7 +183,7 @@ function(input, output, session){
         geom_bar(position = "dodge", na.rm = T) +
         labs(x = "Treatment", y = "Number of Patients") +
         theme_grey() +
-        scale_fill_manual(values = c("brown2", "chocolate2", "darkgoldenrod2", "darkolivegreen1", "cyan1"))
+        scale_fill_manual(values = c("brown2", "chocolate2", "darkgoldenrod2", "darkolivegreen1", "cyan3"))
     }
     ggplotly(w)
   })
