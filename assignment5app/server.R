@@ -162,7 +162,7 @@ function(input, output, session){
         mutate(Percent = round(Number_of_Patients / sum(Number_of_Patients) * 100, 1)) %>% 
         rename(!!input$select_input := svariable)}
     
-  }, options = list(searching = F, paging = F))
+  }, options = list(searching = F))
   
   output$unianalysis_plot = renderPlotly({
     req(input$select_input)
