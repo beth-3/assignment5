@@ -318,5 +318,18 @@ function(input, output, session){
         
         ggplotly(followup)
       })
-      
+      output$deathc = renderPlotly({ 
+        req(input$cumula_select)
+        reactive(input$cumula_select)
+        selectedvar <- .data[[input$cumula_select]]
+        data_dig_clean4 <- data_dig_clean %>% 
+          mutate(D_Status = ifelse(Death_Status == "Death", 1, 0), Month = round(Days_Till_Last_Followup_or_Death / 30))
+        survfit_datadig3 = summary(survfit(Surv(Month, D_Status) ~Treatment + selectedvar, data = data_dig_clean4))
+        d_risk2 <- data.frame(Month=survfit_datadig3$time, cumulative_mortality = 1 - survfit_datadig3$surv, Treatment = survfit_datadig3$strata)
+       cumulativemortvar <- ggplot(d_risk2, aes(x = Month, y = cumulative_mortality, colour = Treatment)) +
+         geom_line() + 
+         labs(x = "Month", y = "Mortality rate") +
+         theme_grey()
+       ggplotly(cumulativemortvar)
+         })
 }
