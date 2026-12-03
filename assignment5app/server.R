@@ -183,7 +183,7 @@ function(input, output, session){
         geom_bar(position = "dodge", na.rm = T) +
         labs(x = "Treatment", y = "Number of Patients") +
         theme_grey() +
-        scale_fill_manual(values = c("brown2", "chocolate2", "darkgoldenrod2", "darkolivegreen1", "cyan1"))
+        scale_fill_manual(values = c("brown2", "chocolate2", "darkgoldenrod2", "darkolivegreen1", "cyan3"))
     }
     ggplotly(w)
   })
