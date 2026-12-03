@@ -83,7 +83,12 @@ body <- dashboardBody( tags$head(tags$style(HTML('
         font-weight: bold;
         font-size: 22px;
      }                                          
-  
+     .info-box-number{
+     font-size: 28px;
+     }
+     .info-box-text{
+     font-size: 22px;
+     }
 '))
                                  
 ),
@@ -92,12 +97,10 @@ tabItems(
           h2("Dashboard"),
           fluidRow(
              width = 6,
-             box(title = "Background information",status = "info", solidHeader = T, width = 12,
+             box(title = "Background information",status = "primary", solidHeader = T, width = 12,
                         "The Digitalis Investigation Group (DIG) dataset consists of baseline and outcome data from the main DIG trial. In the main trial, heart failure patients meeting the eligibility criterion and whose ejection fraction was 45% or less were randomized to receive either a placebo or digoxin. Outcomes assessed in the trial included: cardiovascular mortality, hospitalization or death from worsening heart failure, hospitalization due to other cardiovascular causes and hospitalization due to non-cardiovascular causes." ),
-               infoBox("Total Number of Patients",  icon = icon('users')),
-             infoBoxOutput('numberbox', width = 6),
-             infoBox("Drud Studied",  icon = icon('tablets')),
-             infoBoxOutput('numberbox1', width = 6)
+               infoBox("Total Number of Patients", 68 * 100, icon = icon('users'), color = "maroon", width = 6),
+             infoBox("Digoxin", title = "Drug Studied", icon = icon('tablets'), color = "green", width = 6),
             ),
             fluidRow( width = 6,
                     tabBox( title = "Study Proportions", height = 600, width = 12,
@@ -124,10 +127,10 @@ tabItems(
           fluidRow(
             box(title= "Variable selection for mulivariate analysis between treatment groups", status = "warning",width = 12, solidHeader = T,
                 selectizeInput(inputId = "select_bi", label = "Select two variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Death_Status', "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death", "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes',  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 2, minItems = 2)), 
-                sliderInput(inputId= "bmi", label = "BMI", min = 18.29, max= 42.913, value = c(18,26)), 
+                sliderInput(inputId= "bmi", label = "BMI", min = 18.29, max= 42.913, value = c(19,26)), 
                 sliderInput(inputId = "age", label= "Age", min = 33, max =83, value = c(40,70)), 
                 sliderInput(inputId = "heart", label= "Heart rate", min = 40, max =156, value = c(60,100)),
-                sliderInput(inputId= "systolic", label = "Systolic BP", min = 74, max= 220, value = c(70,120)), 
+                sliderInput(inputId= "systolic", label = "Systolic BP", min = 74, max= 220, value = c(75,120)), 
                 sliderInput(inputId = "diastolic", label= "Diastolic BP", min = 25, max =184, value = c(80, 140)), 
                 sliderInput(inputId = "dose", label= "Dose of placebo or digoxin", min = 0, max =0.5, value = c(0, 0.25))),
             box(title = "Table for multivariate analysis of selected variables between treatment groups", status = "info", width = 12, solidHeader = T, 
