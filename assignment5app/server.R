@@ -86,7 +86,7 @@ function(input, output, session){
   output$test = renderPlotly({
     p <- ggplot(data_digTRTMT, aes(x = Treatment, y = Proportion_Patients, fill = Treatment)) +
       geom_col() +
-      labs(title = "No. of patients in each treatment group", y = "No. of patients", ) +
+      labs(title = "Number of patients in each treatment group", y = "No. of patients", ) +
       scale_fill_manual(values = c("royalblue2", "plum3")) +
       theme_grey()+
       theme(
