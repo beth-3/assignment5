@@ -166,6 +166,9 @@ tabItems(
                          plotlyOutput("follow_up", height = 525) ),
                 tabPanel(title = "Graph of cumulative mortality over the trial between treatment groups", 
                          plotlyOutput("deathc", height = 525)),
+                tabPanel(title = "Graph of cumulative mortality over the trial between treatment groups with selected variable", 
+                         selectInput(inputId = "cumula_select", label = "Choose cause of hospitalization variable", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp")),
+                         plotlyOutput("deathc", height = 525))
                 )
                  )
                    
