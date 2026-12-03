@@ -6,6 +6,7 @@
 #
 #    https://shiny.posit.co/
 #
+library(rsconnect)
 library(DT)
 library(table1)
 library(shiny)
