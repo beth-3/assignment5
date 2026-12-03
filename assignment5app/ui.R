@@ -89,6 +89,12 @@ body <- dashboardBody( tags$head(tags$style(HTML('
      .info-box-text{
      font-size: 22px;
      }
+     .box{
+     font-size: 18px;
+     }
+     .nav-tabs-custom{
+     font-size: 18px;
+     }
 '))
                                  
 ),
