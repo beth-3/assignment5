@@ -138,7 +138,7 @@ function(input, output, session){
       l <- ggplot(data_dig_cleanerv, aes(x = Treatment, fill = .data[[input$selected_variale]])) +
         geom_bar(position = "dodge", na.rm = T) +
         theme_grey() +
-        scale_fill_manual(values = c("royalblue3", "plum", "firebrick")) +
+        scale_fill_manual(values = c("royalblue3", "plum", "firebrick", "darkgoldenrod")) +
         labs(title = "Variable vs Treatment", x = "Treatment Type", y = input$selected_variale)
       
       
