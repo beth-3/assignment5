@@ -138,7 +138,7 @@ function(input, output, session){
       l <- ggplot(data_dig_cleanerv, aes(x = Treatment, fill = .data[[input$selected_variale]])) +
         geom_bar(position = "dodge", na.rm = T) +
         theme_grey() +
-        scale_fill_manual(values = c("royalblue3", "plum", "firebrick", "darkgoldenrod")) +
+        scale_fill_manual(values = c("royalblue3", "plum", "firebrick", "darkgoldenrod1")) +
         labs(title = "Variable vs Treatment", x = "Treatment Type", y = input$selected_variale)
       
       
@@ -183,7 +183,7 @@ function(input, output, session){
         geom_bar(position = "dodge", na.rm = T) +
         labs(x = "Treatment", y = "Number of Patients") +
         theme_grey() +
-        scale_fill_manual(values = c("brown2", "chocolate2", "darkgoldenrod2", "darkolivegreen1", "cyan3"))
+        scale_fill_manual(values = c("brown2", "darkolivegreen1", "darkgoldenrod2", "chocolate2", "cyan3"))
     }
     ggplotly(w)
   })
@@ -218,7 +218,7 @@ function(input, output, session){
       theme_grey() +
       labs(y = "Number of Patients") +
       facet_wrap(~Treatment) +
-      scale_fill_manual(values = c("peachpuff", "seagreen", "royalblue", "gold", "hotpink2"))
+      scale_fill_manual(values = c("darkorchid4", "seagreen", "royalblue", "gold", "hotpink2"))
     ggplotly(y)
   })
     output$bi_table = DT::renderDataTable({
@@ -271,7 +271,7 @@ function(input, output, session){
       Mortality_Month <- ggplot(d_risk, aes(
         x = Month, y = 100*cumulative_mortality, colour = Treatment)) + 
         geom_line(linewidth = 0.8) + 
-        geom_smooth(method = "lm", colour = "darkgoldenrod1") +
+        geom_smooth(method = "lm", colour = "darkgoldenrod1", linewidth = 0.4) +
         labs(title = "Cumulative Mortality shown over Months", y = "Cumulative Mortality Rate") +
         scale_colour_manual(values = c("slateblue4", "orangered3"))
         theme_minimal()
@@ -318,18 +318,5 @@ function(input, output, session){
         
         ggplotly(followup)
       })
-      output$deathc = renderPlotly({ 
-        req(input$cumula_select)
-        reactive(input$cumula_select)
-        selectedvar <- .data[[input$cumula_select]]
-        data_dig_clean4 <- data_dig_clean %>% 
-          mutate(D_Status = ifelse(Death_Status == "Death", 1, 0), Month = round(Days_Till_Last_Followup_or_Death / 30))
-        survfit_datadig3 = summary(survfit(Surv(Month, D_Status) ~Treatment + selectedvar, data = data_dig_clean4))
-        d_risk2 <- data.frame(Month=survfit_datadig3$time, cumulative_mortality = 1 - survfit_datadig3$surv, Treatment = survfit_datadig3$strata)
-       cumulativemortvar <- ggplot(d_risk2, aes(x = Month, y = cumulative_mortality, colour = Treatment)) +
-         geom_line() + 
-         labs(x = "Month", y = "Mortality rate") +
-         theme_grey()
-       ggplotly(cumulativemortvar)
-         })
+    
 }
