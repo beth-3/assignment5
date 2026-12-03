@@ -81,7 +81,7 @@ body <- dashboardBody( tags$head(tags$style(HTML('
      .main-header  .logo{
         font-family: "TT Chocolates", "ttchocolate", sans-serif;
         font-weight: bold;
-        font-size: 22px;
+        font-size: 25px;
      }                                          
      .info-box-number{
      font-size: 28px;
@@ -94,7 +94,7 @@ body <- dashboardBody( tags$head(tags$style(HTML('
 ),
 tabItems(
   tabItem(tabName = "dashboard",
-          h2("Dashboard"),
+          h1("Dashboard"),
           fluidRow(
              width = 6,
              box(title = "Background information",status = "primary", solidHeader = T, width = 12,
@@ -111,7 +111,7 @@ tabItems(
                     )
           )),
   tabItem(tabName = "univariate_analysis",
-          h2("Univariate analysis"),
+          h1("Univariate analysis"),
           fluidRow(
             box(title = "Variable selection for univariate analysis between treatment groups",status = "warning",width = 12, solidHeader = T, 
                 selectInput(inputId = "select_input", label = "Select variable for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Number_of_Hospitalizations', 'Death_Status', "Days_Till_Last_Followup_or_Death", "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death"))),
@@ -123,7 +123,7 @@ tabItems(
           )
   ),
   tabItem(tabName = "multivariate_analysis",
-          h2("Multivariate analysis"),
+          h1("Multivariate analysis"),
           fluidRow(
             box(title= "Variable selection for mulivariate analysis between treatment groups", status = "warning",width = 12, solidHeader = T,
                 selectizeInput(inputId = "select_bi", label = "Select two variables for analysis", choices = c("Cardiovascular_Disease_Hosp", "Worsening_Heart_Failure_Hosp",  'Digoxin_Toxicity_Hosp', 'Myocardial_Infartion_Hosp', 'Unstable_Angina_Hosp', 'Stroke_Hosp', 'Supraventricular_Arrhythmia_Hosp' , 'Ventricular_Arrhythmia_Hosp' , 'Coronary_Revascularization_Hosp' , 'Other_Cardiovascular_Event_Hosp', 'Respiratory_Infection_Hosp', 'Other_Noncardiac_Nonvascular_Hosp', 'Any_Hospitalization_Hosp', 'Death_Status', "Primary_Endpoint_Death_or_Hosp_From_HF", "Cause_of_Death", "Sex", "Race", 'History_of_Hypertension', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes',  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"), multiple = T, options = list(maxItems = 2, minItems = 2)), 
@@ -141,7 +141,7 @@ tabItems(
           
   ),
   tabItem(tabName = "hosps", 
-          h2("Hospitalizations"),
+          h1("Hospitalizations"),
           fluidRow(
             tabBox(title = "Hospitalizations", height = 600, width = 12,
             tabPanel(title = "Graph of number of hospitalizations caused by different variables", 
@@ -155,7 +155,7 @@ tabItems(
   ),
   
   tabItem(tabName = "analysis",
-          h2("Outcomes"),
+          h1("Outcomes"),
           fluidRow(
             tabBox(title = "Mortality", height = 600, width = 12,
                 tabPanel(title = "Graph of mortality status between treatment groups", 
@@ -174,7 +174,7 @@ tabItems(
                    
   ),
   tabItem(tabName = "treatment_groups",
-          h2("Treatment groups baseline characteristics comparison"),
+          h1("Treatment groups baseline characteristics comparison"),
           fluidRow(
             box(title = "Variable selection for baseline characteristics comparison between treatment groups",status = "warning",width = 12, solidHeader = T , 
                 selectInput(inputId = "selected_variale", label = "Select Baseline Charateristic to Compare", choices = c("Age", "Sex", "Body_Mass_Index", "Race", 'History_of_Hypertension', 'Chest_Xray', 'Ejection_Fraction_Percent', 'Serum_Potassium', 'Serum_Creatinine', 'Heart_Rate', 'Diastolic_BP', 'Systolic_BP', 'Previous_Myocardial',  'Current_Angina',  'History_of_Diabetes', "Nitrates",  "Dose_of_Digoxin_or_Placebo_Prescribed",  "Pulmonary_Congestion", "Rales", "Limitation_of_Activity", "Peripheral_Edema", "Duration_of_CHF",  "Elevated_Jugular_Venous_Pressure", "Ace_Inhibitors", "Other_Vasodilators", "Dyspnea_at_Rest", "Dyspnea_on_Exertion"))),
@@ -186,7 +186,7 @@ tabItems(
           
   ),
   tabItem(tabName = "raw_data",
-          h2("Raw data table"),
+          h1("Raw data table"),
           hr(),
           DT::dataTableOutput("rawtable"),
   )
